@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Labyrinth — a torchlit maze game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-left">
+      <span id="hudLevel" class="hud-chip">LEVEL 1</span>
+      <span id="hudTime" class="hud-chip hud-time">00:00</span>
+      <span id="hudSteps" class="hud-chip">0 steps</span>
+    </div>
+    <div class="hud-mid">
+      <span id="hudCrystals" class="hud-chip">◆ 0/6</span>
+      <span id="hudKeys" class="hud-chip">⚿ 0 keys</span>
+      <span id="hudEcho" class="hud-chip">◉ echo ×3</span>
+    </div>
+    <div class="hud-right">
+      <span id="hudScore" class="hud-chip hud-score">SCORE 0</span>
+      <button id="helpBtn" class="hud-btn" type="button">?</button>
+      <button id="pauseBtn" class="hud-btn" type="button">II</button>
+      <button id="muteBtn" class="hud-btn" type="button">🔊 sound on</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+
+    <div id="titleOverlay" class="overlay">
+      <div class="panel">
+        <h1>LUMEN<br>LABYRINTH</h1>
+        <p class="tagline">A torchlit maze. Find the golden gate before the dark finds you.</p>
+        <ul class="howto">
+          <li><b>Move</b> — arrow keys / WASD, or click a tile to walk there</li>
+          <li><b>Explore</b> — your torch lights the maze; the map fills as you go</li>
+          <li><b>Keys</b> open gold doors &nbsp;·&nbsp; <b>Crystals</b> are +100 &nbsp;·&nbsp; <b>Embers</b> cost +3s</li>
+          <li><b>Space</b> fires an echo pulse that reveals the whole maze (3 per level)</li>
+          <li><b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart level &nbsp;·&nbsp; <b>M</b> mute</li>
+        </ul>
+        <button id="startBtn" class="big-btn" type="button">▶ &nbsp;ENTER THE MAZE</button>
+        <p class="hint">Every level grows bigger. Beat the par time for 3 stars.</p>
+      </div>
+    </div>
+
+    <div id="clearOverlay" class="overlay hidden">
+      <div class="panel">
+        <h1 id="clearTitle">LEVEL 1 CLEAR!</h1>
+        <div id="clearStars" class="stars">★★★</div>
+        <p id="clearStats" class="stats"></p>
+        <button id="nextBtn" class="big-btn" type="button">▶ &nbsp;NEXT LEVEL</button>
+        <p class="hint">The maze grows. The dark gets deeper.</p>
+      </div>
+    </div>
+
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="panel">
+        <h1>PAUSED</h1>
+        <p class="tagline">The torch waits for you.</p>
+        <button id="resumeBtn" class="big-btn" type="button">▶ &nbsp;RESUME</button>
+        <button id="restartBtn" class="big-btn ghost" type="button">↺ &nbsp;RESTART LEVEL</button>
+      </div>
+    </div>
+
+    <div id="helpOverlay" class="overlay hidden">
+      <div class="panel">
+        <h1>HOW TO PLAY</h1>
+        <ul class="howto">
+          <li><b>Goal</b> — reach the golden gate. The compass on the map points at it.</li>
+          <li><b>Doors</b> — a gold door needs a key. Keys hide in dead ends.</li>
+          <li><b>Echo</b> — Space reveals the whole maze for a moment. Use it wisely.</li>
+          <li><b>Embers</b> — glowing cracks on the floor add 3 seconds. Wrong turns cost time.</li>
+          <li><b>Stars</b> — finish under the par time for 3 stars; crystals add score.</li>
+        </ul>
+        <button id="helpCloseBtn" class="big-btn" type="button">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="foot">
+    Lumen Labyrinth · a torchlit maze game · keyboard + mouse · no network, runs from static files
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
